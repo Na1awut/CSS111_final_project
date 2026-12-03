@@ -1,0 +1,482 @@
+{
+  "feature_columns": [
+    "close_ema5_dist",
+    "close_ema10_dist",
+    "close_ema20_dist",
+    "close_ema50_dist",
+    "close_ema200_dist",
+    "ema5_20_spread",
+    "ema20_50_spread",
+    "ema50_200_spread",
+    "ema20_slope_5",
+    "rsi_7",
+    "rsi_14",
+    "rsi_14_delta3",
+    "macd_hist_norm",
+    "ret_1d",
+    "ret_3d",
+    "ret_5d",
+    "ret_10d",
+    "ret_20d",
+    "adx_14",
+    "plus_di_14",
+    "minus_di_14",
+    "atr_pct_14",
+    "bb_pct_b",
+    "bb_width",
+    "rel_vol_20",
+    "obv_slope_10"
+  ],
+  "label_map": {
+    "0": "Down",
+    "1": "Sideways",
+    "2": "Up"
+  },
+  "train_end_date": "2026-08-31",
+  "models": {
+    "1d": {
+      "horizon": 1,
+      "atr_mult": 0.5,
+      "min_threshold": 0.005,
+      "train_end_date": "2026-08-31",
+      "train_rows": 22885,
+      "final_n_estimators": 348,
+      "model_file": "lgbm_trend_1d.txt",
+      "model_size_kb": 3261.35,
+      "feature_columns": [
+        "close_ema5_dist",
+        "close_ema10_dist",
+        "close_ema20_dist",
+        "close_ema50_dist",
+        "close_ema200_dist",
+        "ema5_20_spread",
+        "ema20_50_spread",
+        "ema50_200_spread",
+        "ema20_slope_5",
+        "rsi_7",
+        "rsi_14",
+        "rsi_14_delta3",
+        "macd_hist_norm",
+        "ret_1d",
+        "ret_3d",
+        "ret_5d",
+        "ret_10d",
+        "ret_20d",
+        "adx_14",
+        "plus_di_14",
+        "minus_di_14",
+        "atr_pct_14",
+        "bb_pct_b",
+        "bb_width",
+        "rel_vol_20",
+        "obv_slope_10"
+      ],
+      "label_map": {
+        "0": "Down",
+        "1": "Sideways",
+        "2": "Up"
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 8976,
+          "val_rows": 2684,
+          "val_start": "2025-05-22",
+          "val_end": "2025-08-22",
+          "best_iteration": 479,
+          "accuracy": 0.4128166915052161,
+          "balanced_accuracy": 0.3389579042243196,
+          "macro_f1": 0.33696795070842644,
+          "logloss": 1.0724965018731942
+        },
+        {
+          "fold": 2,
+          "train_rows": 11660,
+          "val_rows": 2684,
+          "val_start": "2025-08-25",
+          "val_end": "2025-11-19",
+          "best_iteration": 175,
+          "accuracy": 0.37220566318926973,
+          "balanced_accuracy": 0.3323988058506777,
+          "macro_f1": 0.31907729241137933,
+          "logloss": 1.0866036163828194
+        },
+        {
+          "fold": 3,
+          "train_rows": 14344,
+          "val_rows": 2697,
+          "val_start": "2025-11-20",
+          "val_end": "2026-02-19",
+          "best_iteration": 348,
+          "accuracy": 0.39154616240266965,
+          "balanced_accuracy": 0.36963717318303096,
+          "macro_f1": 0.3464810319852993,
+          "logloss": 1.0776414185463192
+        },
+        {
+          "fold": 4,
+          "train_rows": 17040,
+          "val_rows": 2795,
+          "val_start": "2026-02-20",
+          "val_end": "2026-05-26",
+          "best_iteration": 393,
+          "accuracy": 0.4193202146690519,
+          "balanced_accuracy": 0.3358005413395688,
+          "macro_f1": 0.3343633222542093,
+          "logloss": 1.0697493441457264
+        },
+        {
+          "fold": 5,
+          "train_rows": 19834,
+          "val_rows": 3005,
+          "val_start": "2026-05-27",
+          "val_end": "2026-08-31",
+          "best_iteration": 43,
+          "accuracy": 0.3540765391014975,
+          "balanced_accuracy": 0.3456974170194839,
+          "macro_f1": 0.3237387200050649,
+          "logloss": 1.0942231890957492
+        }
+      ],
+      "oof_summary": {
+        "rows": 13865,
+        "accuracy": 0.38939776415434546,
+        "balanced_accuracy": 0.3429770393822032,
+        "macro_f1": 0.3337851788605019,
+        "logloss": 1.0803832472656758,
+        "confusion_matrix": [
+          [
+            753,
+            1170,
+            617
+          ],
+          [
+            2376,
+            3838,
+            2169
+          ],
+          [
+            896,
+            1238,
+            808
+          ]
+        ],
+        "class_distribution": {
+          "Down": 2540,
+          "Sideways": 8383,
+          "Up": 2942
+        }
+      },
+      "holdout_summary": {
+        "start": "2026-09-01",
+        "end": "2026-11-05",
+        "rows": 2158,
+        "accuracy": 0.35542168674698793,
+        "balanced_accuracy": 0.34423547509267544,
+        "macro_f1": 0.32131904904604935,
+        "logloss": 1.107938878305274,
+        "confusion_matrix": [
+          [
+            124,
+            176,
+            156
+          ],
+          [
+            381,
+            492,
+            437
+          ],
+          [
+            104,
+            137,
+            151
+          ]
+        ]
+      },
+      "top_features": [
+        {
+          "feature": "plus_di_14",
+          "gain": 7218.047812696546
+        },
+        {
+          "feature": "rel_vol_20",
+          "gain": 7158.4706145226955
+        },
+        {
+          "feature": "atr_pct_14",
+          "gain": 6790.6549363434315
+        },
+        {
+          "feature": "adx_14",
+          "gain": 6422.624064810574
+        },
+        {
+          "feature": "ret_1d",
+          "gain": 6103.604538351297
+        },
+        {
+          "feature": "bb_width",
+          "gain": 6019.038036922684
+        },
+        {
+          "feature": "ret_5d",
+          "gain": 5949.918552935123
+        },
+        {
+          "feature": "minus_di_14",
+          "gain": 5889.020391359925
+        },
+        {
+          "feature": "obv_slope_10",
+          "gain": 5832.579046502709
+        },
+        {
+          "feature": "ret_20d",
+          "gain": 5697.200699767098
+        },
+        {
+          "feature": "macd_hist_norm",
+          "gain": 5678.743911027908
+        },
+        {
+          "feature": "rsi_14_delta3",
+          "gain": 5619.054362211376
+        },
+        {
+          "feature": "ema50_200_spread",
+          "gain": 5233.841280663386
+        },
+        {
+          "feature": "ret_10d",
+          "gain": 5199.0704386383295
+        },
+        {
+          "feature": "ema20_50_spread",
+          "gain": 4958.180560141802
+        }
+      ]
+    },
+    "5d": {
+      "horizon": 5,
+      "atr_mult": 1.0,
+      "min_threshold": 0.01,
+      "train_end_date": "2026-08-31",
+      "train_rows": 22885,
+      "final_n_estimators": 50,
+      "model_file": "lgbm_trend_5d.txt",
+      "model_size_kb": 509.39,
+      "feature_columns": [
+        "close_ema5_dist",
+        "close_ema10_dist",
+        "close_ema20_dist",
+        "close_ema50_dist",
+        "close_ema200_dist",
+        "ema5_20_spread",
+        "ema20_50_spread",
+        "ema50_200_spread",
+        "ema20_slope_5",
+        "rsi_7",
+        "rsi_14",
+        "rsi_14_delta3",
+        "macd_hist_norm",
+        "ret_1d",
+        "ret_3d",
+        "ret_5d",
+        "ret_10d",
+        "ret_20d",
+        "adx_14",
+        "plus_di_14",
+        "minus_di_14",
+        "atr_pct_14",
+        "bb_pct_b",
+        "bb_width",
+        "rel_vol_20",
+        "obv_slope_10"
+      ],
+      "label_map": {
+        "0": "Down",
+        "1": "Sideways",
+        "2": "Up"
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 8800,
+          "val_rows": 2684,
+          "val_start": "2025-05-22",
+          "val_end": "2025-08-22",
+          "best_iteration": 14,
+          "accuracy": 0.3423994038748137,
+          "balanced_accuracy": 0.367496595399341,
+          "macro_f1": 0.3345999143450616,
+          "logloss": 1.094172010558718
+        },
+        {
+          "fold": 2,
+          "train_rows": 11484,
+          "val_rows": 2684,
+          "val_start": "2025-08-25",
+          "val_end": "2025-11-19",
+          "best_iteration": 44,
+          "accuracy": 0.37257824143070045,
+          "balanced_accuracy": 0.35580620071151275,
+          "macro_f1": 0.34574548689532664,
+          "logloss": 1.0910904835648143
+        },
+        {
+          "fold": 3,
+          "train_rows": 14168,
+          "val_rows": 2697,
+          "val_start": "2025-11-20",
+          "val_end": "2026-02-19",
+          "best_iteration": 25,
+          "accuracy": 0.3351872450871339,
+          "balanced_accuracy": 0.37387926736398125,
+          "macro_f1": 0.32476832218890045,
+          "logloss": 1.0931049042903709
+        },
+        {
+          "fold": 4,
+          "train_rows": 16860,
+          "val_rows": 2795,
+          "val_start": "2026-02-20",
+          "val_end": "2026-05-26",
+          "best_iteration": 3,
+          "accuracy": 0.3037567084078712,
+          "balanced_accuracy": 0.2735070794441627,
+          "macro_f1": 0.2667935548762858,
+          "logloss": 1.0985582576399149
+        },
+        {
+          "fold": 5,
+          "train_rows": 19650,
+          "val_rows": 3005,
+          "val_start": "2026-05-27",
+          "val_end": "2026-08-31",
+          "best_iteration": 3,
+          "accuracy": 0.33277870216306155,
+          "balanced_accuracy": 0.3528255333156706,
+          "macro_f1": 0.32125403716727297,
+          "logloss": 1.0983961303824712
+        }
+      ],
+      "oof_summary": {
+        "rows": 13865,
+        "accuracy": 0.3369635773530472,
+        "balanced_accuracy": 0.3415513484152867,
+        "macro_f1": 0.3210265389032409,
+        "logloss": 1.0951676280563707,
+        "confusion_matrix": [
+          [
+            980,
+            914,
+            647
+          ],
+          [
+            3082,
+            2588,
+            1985
+          ],
+          [
+            1380,
+            1185,
+            1104
+          ]
+        ],
+        "class_distribution": {
+          "Down": 2541,
+          "Sideways": 7655,
+          "Up": 3669
+        }
+      },
+      "holdout_summary": {
+        "start": "2026-09-01",
+        "end": "2026-10-30",
+        "rows": 1966,
+        "accuracy": 0.340793489318413,
+        "balanced_accuracy": 0.3344201045403132,
+        "macro_f1": 0.3225517001915319,
+        "logloss": 1.0967378406116006,
+        "confusion_matrix": [
+          [
+            188,
+            164,
+            177
+          ],
+          [
+            410,
+            366,
+            273
+          ],
+          [
+            131,
+            141,
+            116
+          ]
+        ]
+      },
+      "top_features": [
+        {
+          "feature": "atr_pct_14",
+          "gain": 4016.3989953398705
+        },
+        {
+          "feature": "ema50_200_spread",
+          "gain": 3059.8664301484823
+        },
+        {
+          "feature": "bb_width",
+          "gain": 2754.1419816613197
+        },
+        {
+          "feature": "adx_14",
+          "gain": 2658.3875762224197
+        },
+        {
+          "feature": "macd_hist_norm",
+          "gain": 2561.410011589527
+        },
+        {
+          "feature": "plus_di_14",
+          "gain": 2508.020128250122
+        },
+        {
+          "feature": "ema20_50_spread",
+          "gain": 2412.1083773970604
+        },
+        {
+          "feature": "obv_slope_10",
+          "gain": 1944.4626316428185
+        },
+        {
+          "feature": "close_ema200_dist",
+          "gain": 1774.5845276117325
+        },
+        {
+          "feature": "ret_10d",
+          "gain": 1774.4906179904938
+        },
+        {
+          "feature": "ret_20d",
+          "gain": 1733.457378566265
+        },
+        {
+          "feature": "bb_pct_b",
+          "gain": 1452.7787318229675
+        },
+        {
+          "feature": "rel_vol_20",
+          "gain": 1442.2518819570541
+        },
+        {
+          "feature": "minus_di_14",
+          "gain": 1331.7931066155434
+        },
+        {
+          "feature": "ema20_slope_5",
+          "gain": 1115.976809978485
+        }
+      ]
+    }
+  }
+}
